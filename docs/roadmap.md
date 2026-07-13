@@ -9,9 +9,9 @@ not a shortage of models in the pool.
 
 ## Status legend
 
-- **done** — implemented and tested in this scaffold.
-- **partial** — interface exists, implementation stubbed (`NotImplementedError`).
-- **planned** — not started.
+- **done**: implemented and tested in this scaffold.
+- **partial**: interface exists, implementation stubbed (`NotImplementedError`).
+- **planned**: not started.
 
 ## v0.1.0 — foundation (this release)
 

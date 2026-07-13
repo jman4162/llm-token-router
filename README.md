@@ -9,9 +9,9 @@ the result fails a check.
 
 > **Status:** early alpha (v0.1.0). The contracts, capability filter, and cost model are
 > implemented and tested. The learned predictors, cascade orchestration, and service endpoints are
-> stubbed — see [`docs/roadmap.md`](docs/roadmap.md). APIs will change before 1.0.
+> stubbed; see [`docs/roadmap.md`](docs/roadmap.md). APIs will change before 1.0.
 
-## What it is — and what it is not
+## What it is (and is not)
 
 It **is** a cost-aware inference *policy*: a decision layer that ranks eligible models per request
 or per agent step and optimizes **cost per verified task success**, not cost per token.
@@ -38,7 +38,7 @@ Filter by hard constraints  ->  predict success, cost, latency per eligible mode
    privacy/residency, license, latency, remaining budget, or risk tier. Hard constraints are never
    traded away for a lower price.
 2. **Predict.** For each surviving model, estimate the probability it will *succeed on this task*
-   (not a single "difficulty" score), plus expected cost and latency — including retries and
+   (not a single "difficulty" score), plus expected cost and latency, including retries and
    escalation.
 3. **Select.** Choose the least-expensive route whose predicted success clears the task's quality
    floor.
@@ -89,7 +89,7 @@ curl localhost:8000/health
 
 These hold across the whole project; see `SPEC.md` and `docs/roadmap.md` for the reasoning.
 
-- **Optimize cost per *verified* success**, tied to a pluggable verifier — never per-token price.
+- **Optimize cost per *verified* success**, tied to a pluggable verifier, never per-token price.
 - **Predict per-model calibrated success**, not a single difficulty score. Selection and calibration
   quality, not pool size, is what separates a real router from the oracle upper bound.
 - **Keep the model pool small and differentiated** (2–3 tiers). Add a model only when it wins a query
@@ -97,7 +97,7 @@ These hold across the whole project; see `SPEC.md` and `docs/roadmap.md` for the
 - **Ship a strong non-learned baseline first** (task-family rules + a calibrated cheap→strong
   cascade). Any learned router must beat it on held-out traffic before it earns its place.
 - **Auditability is an output.** Every decision records the eligible set, exclusion reasons,
-  predictions, and policy version — without exposing hidden model reasoning.
+  predictions, and policy version, without exposing hidden model reasoning.
 
 ## Development
 

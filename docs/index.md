@@ -8,10 +8,10 @@ inference *policy*, not a token-level load balancer and not a provider gateway.
 
 ## Where to start
 
-- **[Specification](https://github.com/jman4162/llm-token-router/blob/main/SPEC.md)** — the full
+- **[Specification](https://github.com/jman4162/llm-token-router/blob/main/SPEC.md)**: the full
   TokenRouter open spec (§1–35).
-- **[Roadmap](roadmap.md)** — what is implemented now and what is planned.
-- **[Architecture](architecture.md)** — the two-stage decision and the four system layers.
+- **[Roadmap](roadmap.md)**: what is implemented now and what is planned.
+- **[Architecture](architecture.md)**: the two-stage decision and the four system layers.
 
 ## Install
 

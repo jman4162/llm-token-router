@@ -33,6 +33,9 @@ htmlcov/
 # Docs build
 site/
 
+# slopcheck local venv
+scripts/.slopvenv/
+
 # Editors / OS
 .idea/
 .vscode/
