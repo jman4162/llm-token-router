@@ -1,9 +1,8 @@
-"""Cascade acceptance / escalation policy (SPEC §14.7, §15, §16).
+"""Cascade acceptance / escalation (SPEC §14.7, §15, §16).
 
-A cascade runs a lower-cost model first, then accepts, repairs, or escalates based on validators and
-a calibrated response-quality estimate. The orchestration and the calibrated acceptance model are
-deferred; the validator ordering it will call lives in ``llm_token_router.validators``. See
-docs/roadmap.md (v0.1.x).
+A cascade runs a lower-cost model first, then accepts or escalates based on validators run
+cheapest-first. v0.1 acceptance is validator-driven: any hard failure escalates, otherwise accept.
+The calibrated response-quality acceptance model (SPEC §21) is deferred; see docs/roadmap.md.
 """
 
 from __future__ import annotations
@@ -11,30 +10,28 @@ from __future__ import annotations
 from enum import Enum
 
 from llm_token_router.adapters.base import AdapterResponse
-from llm_token_router.contracts.registry import ModelEntry
-from llm_token_router.contracts.request import CanonicalRequest
+from llm_token_router.validators.basic import ValidationResult, Validator
 
 
 class Disposition(str, Enum):
-    """What to do with a cascade's initial result (SPEC §15)."""
+    """What to do with a cascade's result (SPEC §15)."""
 
     ACCEPT = "accept"
-    RETRY = "retry"
-    REPAIR = "repair"
     ESCALATE = "escalate"
 
 
 def accept_or_escalate(
     result: AdapterResponse,
-    route: ModelEntry,
-    request: CanonicalRequest,
-) -> Disposition:
-    """Decide whether to accept a cascade result or escalate it (SPEC §15).
+    validators: list[Validator],
+) -> tuple[Disposition, list[ValidationResult]]:
+    """Run validators cheapest-first; escalate on the first hard failure, else accept (SPEC §16).
 
-    Not yet implemented — the calibrated acceptance model (SPEC §21) is required first. See
-    docs/roadmap.md (v0.1.x).
+    Returns the disposition and every validation result run, so the caller can record them.
     """
-    raise NotImplementedError(
-        "accept_or_escalate is planned for v0.1.x once validators and a calibrated acceptance "
-        "model are in place; see docs/roadmap.md."
-    )
+    outcomes: list[ValidationResult] = []
+    for validator in validators:
+        outcome = validator.validate(result.content)
+        outcomes.append(outcome)
+        if outcome.hard_failure:
+            return Disposition.ESCALATE, outcomes
+    return Disposition.ACCEPT, outcomes

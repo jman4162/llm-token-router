@@ -18,7 +18,17 @@ Filter by hard constraints
     -> predict success, cost, latency per eligible model
         -> choose cheapest route above the quality floor
             -> validate and escalate on failure
+                -> record the outcome, which sharpens the next success estimate
 ```
+
+## The feedback loop
+
+Success prediction is a Beta posterior over recorded outcomes: `mean = (alpha + successes) /
+(alpha + beta + trials)`, with a declared per-model prior (`configs/priors.example.yaml`). With
+thin history the estimate is the prior mean and the decision is flagged `calibration_established =
+false` (SPEC §21). `Router.execute` and the `/v1/feedback` endpoint append outcomes to an
+`OutcomeStore` (JSONL or in-memory), so each run that a model succeeds or fails at moves its
+estimate. This is the loop a learned predictor (v0.2) must beat.
 
 ## Four system layers
 

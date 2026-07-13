@@ -1,0 +1,30 @@
+# Example per-model success priors (SPEC §14.4, §21).
+#
+# Beta(alpha, beta) priors on P(task success). Prior mean = alpha / (alpha + beta). These are
+# DECLARED, UNCALIBRATED starting points: until a (model, task-family) pair has at least
+# `min_trials` recorded outcomes, the router reports the prior mean and marks
+# calibration_established = false. Priors are policy, not model facts, so they live here rather
+# than in the model registry.
+
+default:
+  alpha: 2.0
+  beta: 2.0        # prior mean 0.50 for any model without an override
+
+min_trials: 30     # outcomes needed before a success estimate counts as calibrated
+
+models:
+  tiny-local-extract-v1:
+    alpha: 3.0
+    beta: 3.0      # 0.50 — narrow, cheap, only trusted on easy work
+  general-local-v3:
+    alpha: 3.0
+    beta: 2.0      # 0.60
+  code-specialist-v2:
+    alpha: 4.0
+    beta: 2.0      # 0.67
+  standard-hosted-v4:
+    alpha: 8.0
+    beta: 2.0      # 0.80
+  frontier-reasoning-v4:
+    alpha: 9.0
+    beta: 1.0      # 0.90

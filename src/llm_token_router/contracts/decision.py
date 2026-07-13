@@ -24,6 +24,8 @@ class Predictions(BaseModel):
     expected_cost_usd: float
     expected_latency_ms: int
     escalation_probability: float = 0.0
+    # False when the success probability is a declared prior, not yet calibrated (SPEC §21).
+    calibration_established: bool = True
 
 
 class ConstraintCheck(BaseModel):

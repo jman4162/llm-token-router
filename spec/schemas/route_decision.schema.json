@@ -91,6 +91,11 @@
           "default": 0.0,
           "title": "Escalation Probability",
           "type": "number"
+        },
+        "calibration_established": {
+          "default": true,
+          "title": "Calibration Established",
+          "type": "boolean"
         }
       },
       "required": [
@@ -111,6 +116,7 @@
         "LOWEST_EXPECTED_COST_AMONG_FEASIBLE",
         "CASCADE_EXPECTED_TO_MEET_QUALITY_FLOOR",
         "MANDATORY_RULE_MATCHED",
+        "CALIBRATION_NOT_ESTABLISHED",
         "FAIL_SAFE_ROUTE"
       ],
       "title": "ReasonCode",

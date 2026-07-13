@@ -12,7 +12,8 @@
     "success_probability": 0.956,
     "expected_cost_usd": 0.041,
     "expected_latency_ms": 8200,
-    "escalation_probability": 0.17
+    "escalation_probability": 0.17,
+    "calibration_established": true
   },
   "constraints": {
     "quality_floor_satisfied": true,

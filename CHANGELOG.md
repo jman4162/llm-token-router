@@ -14,11 +14,19 @@ All notable changes to this project are documented here. The format follows
 - Expected-cost estimator including retries and escalation (SPEC §5, §11).
 - `ModelAdapter` protocol and a deterministic `FakeAdapter` for offline testing.
 - Model registry loader/validator and example configs.
+- Constrained cheapest-feasible optimizer and a deterministic rule router (SPEC §7, §14.1).
+- Beta-posterior historical success predictor with an outcome store (JSONL + in-memory) and a
+  `calibration_established` flag; declared per-model priors in `configs/priors.example.yaml`
+  (SPEC §14.4, §19, §21).
+- End-to-end `Router.route` (full `RouteDecision`) and `Router.execute` (one-step cascade with
+  validator-driven acceptance/escalation, outcome recording) (SPEC §15, §16).
+- FastAPI `/v1/route` (full decision, with 409/422 error mapping) and `/v1/feedback` (SPEC §29).
+- AI-slop check tooling (`scripts/slopcheck.sh`, advisory Prose CI job, `[tool.slopscore]`).
 - Phased implementation roadmap (`docs/roadmap.md`).
 
 ### Not yet implemented
-- Learned success predictors, kNN similarity router, constrained optimizer, cascade orchestration.
-- FastAPI endpoints beyond health.
-- Calibration, offline-replay evaluation, outcome persistence.
+- Learned/gradient-boosted success predictor, kNN similarity router.
+- Calibration reporting (ECE/Brier/isotonic), offline-replay evaluation with the §22 baselines.
+- Postgres outcome store, real provider adapters (LiteLLM/vLLM), workflow/trajectory-level routing.
 
 See `docs/roadmap.md` for the plan.
