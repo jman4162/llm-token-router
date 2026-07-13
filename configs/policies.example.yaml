@@ -1,0 +1,28 @@
+# Example deterministic routing rules (SPEC §14.1).
+#
+# Rules are the recommended initial baseline and the mandatory-rule hook in the hybrid policy
+# (SPEC §15): the first matching rule wins. Each `when` is a logical AND over request attributes.
+# Supported keys: task.family, task.operation, risk_class, objective_profile.
+
+rules:
+  # Cheap structured extraction goes to the smallest model.
+  - when:
+      task.operation: extraction
+      risk_class: low
+    use: tiny-local-extract-v1
+
+  # Routine classification on low risk stays on commodity.
+  - when:
+      task.operation: classification
+      risk_class: low
+    use: general-local-v3
+
+  # Architecture and design review always uses a frontier reasoning model.
+  - when:
+      task.operation: architecture_review
+    use: frontier-reasoning-v4
+
+  # High-risk requests skip commodity tiers entirely.
+  - when:
+      risk_class: high
+    use: standard-hosted-v4

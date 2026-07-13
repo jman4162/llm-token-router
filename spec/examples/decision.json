@@ -1,0 +1,36 @@
+{
+  "decision_id": "route_01J8ZK4EXAMPLE",
+  "request_id": "req_01J8ZK3EXAMPLE",
+  "selected_route": {
+    "route_id": "commodity-code-then-frontier",
+    "initial_model_id": "code-specialist-v2",
+    "deployment_id": "code-specialist-v2-west-a",
+    "fallback_route_ids": ["frontier-reasoning-v4"],
+    "acceptance_policy_id": "code-review-v3"
+  },
+  "predictions": {
+    "success_probability": 0.956,
+    "expected_cost_usd": 0.041,
+    "expected_latency_ms": 8200,
+    "escalation_probability": 0.17
+  },
+  "constraints": {
+    "quality_floor_satisfied": true,
+    "latency_sla_satisfied": true,
+    "governance_satisfied": true
+  },
+  "reason_codes": [
+    "CAPABILITIES_SATISFIED",
+    "LOWEST_EXPECTED_COST_AMONG_FEASIBLE",
+    "CASCADE_EXPECTED_TO_MEET_QUALITY_FLOOR"
+  ],
+  "policy": {
+    "policy_id": "balanced",
+    "policy_version": "1.4.2",
+    "router_model_version": "router-2026-07-01"
+  },
+  "exploration": {
+    "is_exploration": false,
+    "selection_probability": 1.0
+  }
+}

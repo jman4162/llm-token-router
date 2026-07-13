@@ -1,0 +1,168 @@
+# Example model registry (SPEC §10).
+#
+# A small, deliberately differentiated pool spanning commodity -> standard -> frontier, plus a code
+# specialist. Prefer complementary models over adjacent sizes from one family; add a model only when
+# it wins a query cluster the pool currently loses (SPEC "Design judgments").
+#
+# Prices and performance numbers are illustrative placeholders, not real quotes.
+
+models:
+  - id: tiny-local-extract-v1
+    family: commodity_extract
+    provider: self_hosted
+    model_artifact: org/tiny-extract
+    version: sha256:tiny001
+    open_weight: true
+    capabilities:
+      chat: true
+      reasoning: low
+      tool_calling: false
+      structured_output: true
+      code: none
+    limits:
+      context_tokens: 16384
+      maximum_output_tokens: 2048
+    governance:
+      data_classes: [public, internal, confidential]
+      regions: [us-west]
+      training_on_inputs: false
+    economics:
+      input_usd_per_million_tokens: 0.05
+      output_usd_per_million_tokens: 0.10
+      cached_input_usd_per_million_tokens: 0.01
+    performance:
+      expected_ttft_ms: 120
+      expected_output_tokens_per_second: 140
+      availability_target: 0.99
+    deployment_ids: [tiny-local-extract-v1-west-a]
+    policy:
+      enabled: true
+
+  - id: general-local-v3
+    family: commodity_general
+    provider: self_hosted
+    model_artifact: org/general-8b
+    version: sha256:gen003
+    open_weight: true
+    capabilities:
+      chat: true
+      reasoning: moderate
+      tool_calling: true
+      structured_output: true
+      code: moderate
+    limits:
+      context_tokens: 32768
+      maximum_output_tokens: 8192
+    governance:
+      data_classes: [public, internal, confidential]
+      regions: [us-west]
+      training_on_inputs: false
+    economics:
+      input_usd_per_million_tokens: 0.15
+      output_usd_per_million_tokens: 0.40
+      cached_input_usd_per_million_tokens: 0.02
+    performance:
+      expected_ttft_ms: 220
+      expected_output_tokens_per_second: 95
+      availability_target: 0.995
+    deployment_ids: [general-local-v3-west-a]
+    policy:
+      enabled: true
+
+  - id: code-specialist-v2
+    family: specialist_coder
+    provider: self_hosted
+    model_artifact: org/coder-14b
+    version: sha256:code002
+    open_weight: true
+    capabilities:
+      chat: true
+      reasoning: moderate
+      tool_calling: true
+      structured_output: true
+      code: high
+    limits:
+      context_tokens: 65536
+      maximum_output_tokens: 16384
+    governance:
+      data_classes: [public, internal]
+      regions: [us-west]
+      training_on_inputs: false
+    economics:
+      input_usd_per_million_tokens: 0.60
+      output_usd_per_million_tokens: 1.20
+    performance:
+      expected_ttft_ms: 350
+      expected_output_tokens_per_second: 70
+      availability_target: 0.99
+    deployment_ids: [code-specialist-v2-west-a]
+    policy:
+      enabled: true
+
+  - id: standard-hosted-v4
+    family: standard_general
+    provider: hosted_vendor
+    model_artifact: vendor/standard
+    version: "2026-05-01"
+    open_weight: false
+    capabilities:
+      chat: true
+      reasoning: high
+      tool_calling: true
+      parallel_tool_calls: true
+      structured_output: true
+      vision: true
+      code: high
+    limits:
+      context_tokens: 131072
+      maximum_output_tokens: 32768
+    governance:
+      data_classes: [public, internal]
+      regions: [us-west, us-east]
+      training_on_inputs: false
+    economics:
+      input_usd_per_million_tokens: 3.00
+      output_usd_per_million_tokens: 12.00
+      cached_input_usd_per_million_tokens: 0.30
+    performance:
+      expected_ttft_ms: 500
+      expected_output_tokens_per_second: 60
+      availability_target: 0.999
+    deployment_ids: [standard-hosted-v4]
+    policy:
+      enabled: true
+      maximum_traffic_fraction: 0.8
+
+  - id: frontier-reasoning-v4
+    family: frontier_reasoning
+    provider: hosted_vendor
+    model_artifact: vendor/frontier
+    version: "2026-06-01"
+    open_weight: false
+    capabilities:
+      chat: true
+      reasoning: high
+      tool_calling: true
+      parallel_tool_calls: true
+      structured_output: true
+      vision: true
+      code: high
+    limits:
+      context_tokens: 200000
+      maximum_output_tokens: 65536
+    governance:
+      data_classes: [public, internal]
+      regions: [us-west, us-east]
+      training_on_inputs: false
+    economics:
+      input_usd_per_million_tokens: 10.00
+      output_usd_per_million_tokens: 40.00
+      cached_input_usd_per_million_tokens: 1.00
+    performance:
+      expected_ttft_ms: 900
+      expected_output_tokens_per_second: 45
+      availability_target: 0.999
+    deployment_ids: [frontier-reasoning-v4]
+    policy:
+      enabled: true
+      exploration_eligible: true

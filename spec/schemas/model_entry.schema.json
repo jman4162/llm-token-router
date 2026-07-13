@@ -1,0 +1,273 @@
+{
+  "$defs": {
+    "Capabilities": {
+      "description": "Model capability flags and qualitative levels.",
+      "properties": {
+        "chat": {
+          "default": true,
+          "title": "Chat",
+          "type": "boolean"
+        },
+        "reasoning": {
+          "$ref": "#/$defs/CapabilityLevel",
+          "default": "moderate"
+        },
+        "tool_calling": {
+          "default": false,
+          "title": "Tool Calling",
+          "type": "boolean"
+        },
+        "parallel_tool_calls": {
+          "default": false,
+          "title": "Parallel Tool Calls",
+          "type": "boolean"
+        },
+        "structured_output": {
+          "default": false,
+          "title": "Structured Output",
+          "type": "boolean"
+        },
+        "vision": {
+          "default": false,
+          "title": "Vision",
+          "type": "boolean"
+        },
+        "audio": {
+          "default": false,
+          "title": "Audio",
+          "type": "boolean"
+        },
+        "code": {
+          "$ref": "#/$defs/CapabilityLevel",
+          "default": "low"
+        }
+      },
+      "title": "Capabilities",
+      "type": "object"
+    },
+    "CapabilityLevel": {
+      "description": "Qualitative capability level for a model attribute such as reasoning or code.",
+      "enum": [
+        "none",
+        "low",
+        "moderate",
+        "high"
+      ],
+      "title": "CapabilityLevel",
+      "type": "string"
+    },
+    "DataClass": {
+      "description": "Data classification of the request payload (SPEC \u00a712).",
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted"
+      ],
+      "title": "DataClass",
+      "type": "string"
+    },
+    "Economics": {
+      "description": "Price components used by the cost estimator (SPEC \u00a711).",
+      "properties": {
+        "input_usd_per_million_tokens": {
+          "title": "Input Usd Per Million Tokens",
+          "type": "number"
+        },
+        "output_usd_per_million_tokens": {
+          "title": "Output Usd Per Million Tokens",
+          "type": "number"
+        },
+        "cached_input_usd_per_million_tokens": {
+          "default": 0.0,
+          "title": "Cached Input Usd Per Million Tokens",
+          "type": "number"
+        },
+        "fixed_request_cost_usd": {
+          "default": 0.0,
+          "title": "Fixed Request Cost Usd",
+          "type": "number"
+        },
+        "compute_accounting_mode": {
+          "default": "external",
+          "title": "Compute Accounting Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "input_usd_per_million_tokens",
+        "output_usd_per_million_tokens"
+      ],
+      "title": "Economics",
+      "type": "object"
+    },
+    "Governance": {
+      "description": "Governance constraints the model deployment satisfies (SPEC \u00a712, \u00a727).",
+      "properties": {
+        "data_classes": {
+          "items": {
+            "$ref": "#/$defs/DataClass"
+          },
+          "title": "Data Classes",
+          "type": "array"
+        },
+        "regions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Regions",
+          "type": "array"
+        },
+        "training_on_inputs": {
+          "default": false,
+          "title": "Training On Inputs",
+          "type": "boolean"
+        }
+      },
+      "title": "Governance",
+      "type": "object"
+    },
+    "Limits": {
+      "description": "Context and output limits.",
+      "properties": {
+        "context_tokens": {
+          "title": "Context Tokens",
+          "type": "integer"
+        },
+        "maximum_output_tokens": {
+          "title": "Maximum Output Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "context_tokens",
+        "maximum_output_tokens"
+      ],
+      "title": "Limits",
+      "type": "object"
+    },
+    "ModelPolicy": {
+      "description": "Per-model routing policy controls.",
+      "properties": {
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "maximum_traffic_fraction": {
+          "default": 1.0,
+          "title": "Maximum Traffic Fraction",
+          "type": "number"
+        },
+        "exploration_eligible": {
+          "default": false,
+          "title": "Exploration Eligible",
+          "type": "boolean"
+        }
+      },
+      "title": "ModelPolicy",
+      "type": "object"
+    },
+    "Performance": {
+      "description": "Expected performance characteristics.",
+      "properties": {
+        "expected_ttft_ms": {
+          "default": 0,
+          "title": "Expected Ttft Ms",
+          "type": "integer"
+        },
+        "expected_output_tokens_per_second": {
+          "default": 0.0,
+          "title": "Expected Output Tokens Per Second",
+          "type": "number"
+        },
+        "availability_target": {
+          "default": 0.99,
+          "title": "Availability Target",
+          "type": "number"
+        }
+      },
+      "title": "Performance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A versioned registry entry for a logical model (SPEC \u00a710).",
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "family": {
+      "title": "Family",
+      "type": "string"
+    },
+    "provider": {
+      "title": "Provider",
+      "type": "string"
+    },
+    "model_artifact": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Artifact"
+    },
+    "version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Version"
+    },
+    "open_weight": {
+      "default": false,
+      "title": "Open Weight",
+      "type": "boolean"
+    },
+    "capabilities": {
+      "$ref": "#/$defs/Capabilities"
+    },
+    "limits": {
+      "$ref": "#/$defs/Limits"
+    },
+    "governance": {
+      "$ref": "#/$defs/Governance"
+    },
+    "economics": {
+      "$ref": "#/$defs/Economics"
+    },
+    "performance": {
+      "$ref": "#/$defs/Performance"
+    },
+    "deployment_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Deployment Ids",
+      "type": "array"
+    },
+    "policy": {
+      "$ref": "#/$defs/ModelPolicy"
+    }
+  },
+  "required": [
+    "id",
+    "family",
+    "provider",
+    "limits",
+    "economics"
+  ],
+  "title": "ModelEntry",
+  "type": "object"
+}

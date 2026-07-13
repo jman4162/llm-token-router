@@ -1,0 +1,31 @@
+{
+  "request_features": {},
+  "model_id": "code-specialist-v2",
+  "route_id": "commodity-code-then-frontier",
+  "output_reference": "object://outputs/req_01J8ZK3EXAMPLE",
+  "quality": {
+    "task_success": true,
+    "score": 0.93,
+    "grader_ids": ["unit-tests-v5", "human-rubric-v2"]
+  },
+  "economics": {
+    "input_tokens": 3291,
+    "output_tokens": 742,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.0124
+  },
+  "latency": {
+    "time_to_first_token_ms": 315,
+    "total_ms": 4930
+  },
+  "execution": {
+    "retry_count": 0,
+    "tool_call_count": 2,
+    "escalated": false
+  },
+  "policy": {
+    "policy_version": "1.4.2",
+    "selection_probability": 0.08,
+    "exploration": true
+  }
+}

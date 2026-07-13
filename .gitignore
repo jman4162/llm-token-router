@@ -1,0 +1,44 @@
+# Private working notes — superseded by SPEC.md, kept local only
+background-info.local.md
+*.local.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# uv
+# uv.lock is committed intentionally (see CONTRIBUTING.md); nothing to ignore here.
+
+# Test / coverage / typing caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Docs build
+site/
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Local env files
+.env
+.env.*

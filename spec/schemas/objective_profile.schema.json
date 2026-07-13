@@ -1,0 +1,77 @@
+{
+  "additionalProperties": false,
+  "description": "A named cost/quality/latency objective with a quality floor (SPEC \u00a718).",
+  "properties": {
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "minimum_success_probability": {
+      "title": "Minimum Success Probability",
+      "type": "number"
+    },
+    "quality_weight": {
+      "default": 1.0,
+      "title": "Quality Weight",
+      "type": "number"
+    },
+    "cost_weight": {
+      "default": 1.0,
+      "title": "Cost Weight",
+      "type": "number"
+    },
+    "latency_weight": {
+      "default": 0.0,
+      "title": "Latency Weight",
+      "type": "number"
+    },
+    "maximum_latency_ms": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Maximum Latency Ms"
+    },
+    "allow_cascade": {
+      "default": true,
+      "title": "Allow Cascade",
+      "type": "boolean"
+    },
+    "require_verification": {
+      "default": false,
+      "title": "Require Verification",
+      "type": "boolean"
+    },
+    "allow_online_exploration": {
+      "default": true,
+      "title": "Allow Online Exploration",
+      "type": "boolean"
+    },
+    "permitted_model_groups": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Permitted Model Groups"
+    }
+  },
+  "required": [
+    "name",
+    "minimum_success_probability"
+  ],
+  "title": "ObjectiveProfile",
+  "type": "object"
+}

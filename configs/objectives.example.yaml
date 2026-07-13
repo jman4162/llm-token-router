@@ -1,0 +1,44 @@
+# Example objective profiles (SPEC §18).
+#
+# Profiles are explicit named trade-offs with a quality floor. They SHOULD be chosen deliberately,
+# not inferred from a user's willingness to pay.
+
+objective_profiles:
+  economy:
+    name: economy
+    minimum_success_probability: 0.85
+    quality_weight: 1.0
+    cost_weight: 1.0
+    latency_weight: 0.2
+    allow_cascade: true
+
+  balanced:
+    name: balanced
+    minimum_success_probability: 0.94
+    quality_weight: 2.0
+    cost_weight: 0.7
+    latency_weight: 0.5
+    allow_cascade: true
+
+  premium:
+    name: premium
+    minimum_success_probability: 0.985
+    quality_weight: 5.0
+    cost_weight: 0.15
+    latency_weight: 0.4
+    allow_cascade: false
+
+  interactive:
+    name: interactive
+    minimum_success_probability: 0.92
+    maximum_latency_ms: 5000
+    quality_weight: 1.5
+    cost_weight: 0.5
+    latency_weight: 2.0
+
+  regulated:
+    name: regulated
+    minimum_success_probability: 0.99
+    require_verification: true
+    allow_online_exploration: false
+    permitted_model_groups: [approved_internal]

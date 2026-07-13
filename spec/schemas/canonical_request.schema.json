@@ -1,0 +1,320 @@
+{
+  "$defs": {
+    "BudgetState": {
+      "description": "Remaining workflow budget carried between agent steps (SPEC \u00a78, \u00a79).",
+      "properties": {
+        "workflow_cost_spent_usd": {
+          "default": 0.0,
+          "title": "Workflow Cost Spent Usd",
+          "type": "number"
+        },
+        "workflow_cost_remaining_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Cost Remaining Usd"
+        },
+        "frontier_calls_remaining": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frontier Calls Remaining"
+        },
+        "retries_remaining": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retries Remaining"
+        }
+      },
+      "title": "BudgetState",
+      "type": "object"
+    },
+    "DataClass": {
+      "description": "Data classification of the request payload (SPEC \u00a712).",
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted"
+      ],
+      "title": "DataClass",
+      "type": "string"
+    },
+    "Message": {
+      "description": "A single chat message.",
+      "properties": {
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "content"
+      ],
+      "title": "Message",
+      "type": "object"
+    },
+    "Requirements": {
+      "description": "Hard requirements the selected route must satisfy (SPEC \u00a79, \u00a712).",
+      "properties": {
+        "minimum_success_probability": {
+          "default": 0.9,
+          "title": "Minimum Success Probability",
+          "type": "number"
+        },
+        "maximum_cost_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum Cost Usd"
+        },
+        "maximum_latency_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum Latency Ms"
+        },
+        "required_capabilities": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Capabilities",
+          "type": "array"
+        },
+        "required_modalities": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Modalities",
+          "type": "array"
+        },
+        "minimum_context_tokens": {
+          "default": 0,
+          "title": "Minimum Context Tokens",
+          "type": "integer"
+        },
+        "data_classification": {
+          "$ref": "#/$defs/DataClass",
+          "default": "internal"
+        },
+        "allowed_regions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Regions",
+          "type": "array"
+        },
+        "allowed_providers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Providers",
+          "type": "array"
+        },
+        "denied_providers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Denied Providers",
+          "type": "array"
+        }
+      },
+      "title": "Requirements",
+      "type": "object"
+    },
+    "RiskClass": {
+      "description": "Risk tier of a request; higher tiers restrict eligible routes (SPEC \u00a712, \u00a727).",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "RiskClass",
+      "type": "string"
+    },
+    "RoutingOptions": {
+      "description": "Caller preferences that shape the routing decision (SPEC \u00a79).",
+      "properties": {
+        "strategy": {
+          "default": "auto",
+          "title": "Strategy",
+          "type": "string"
+        },
+        "allow_cascade": {
+          "default": true,
+          "title": "Allow Cascade",
+          "type": "boolean"
+        },
+        "allow_parallel": {
+          "default": false,
+          "title": "Allow Parallel",
+          "type": "boolean"
+        },
+        "allow_exploration": {
+          "default": false,
+          "title": "Allow Exploration",
+          "type": "boolean"
+        },
+        "objective_profile": {
+          "default": "balanced",
+          "title": "Objective Profile",
+          "type": "string"
+        },
+        "policy_version": {
+          "default": "production",
+          "title": "Policy Version",
+          "type": "string"
+        }
+      },
+      "title": "RoutingOptions",
+      "type": "object"
+    },
+    "TaskSpec": {
+      "description": "Task labels for the request. May be caller-supplied or router-inferred.",
+      "properties": {
+        "family": {
+          "title": "Family",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "risk_class": {
+          "$ref": "#/$defs/RiskClass",
+          "default": "medium"
+        },
+        "workflow_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Name"
+        },
+        "node_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Node Name"
+        },
+        "inferred": {
+          "default": false,
+          "title": "Inferred",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "family",
+        "operation"
+      ],
+      "title": "TaskSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Provider-neutral request handed to the router (SPEC \u00a79).",
+  "properties": {
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "messages": {
+      "items": {
+        "$ref": "#/$defs/Message"
+      },
+      "title": "Messages",
+      "type": "array"
+    },
+    "task": {
+      "$ref": "#/$defs/TaskSpec"
+    },
+    "requirements": {
+      "$ref": "#/$defs/Requirements"
+    },
+    "routing": {
+      "$ref": "#/$defs/RoutingOptions"
+    },
+    "budget_state": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BudgetState"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "tools": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Tools",
+      "type": "array"
+    },
+    "response_schema": {
+      "additionalProperties": true,
+      "title": "Response Schema",
+      "type": "object"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "request_id",
+    "task"
+  ],
+  "title": "CanonicalRequest",
+  "type": "object"
+}

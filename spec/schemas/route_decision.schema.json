@@ -1,0 +1,214 @@
+{
+  "$defs": {
+    "ConstraintCheck": {
+      "description": "Which hard constraints the selected route satisfied.",
+      "properties": {
+        "quality_floor_satisfied": {
+          "title": "Quality Floor Satisfied",
+          "type": "boolean"
+        },
+        "latency_sla_satisfied": {
+          "title": "Latency Sla Satisfied",
+          "type": "boolean"
+        },
+        "governance_satisfied": {
+          "title": "Governance Satisfied",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "quality_floor_satisfied",
+        "latency_sla_satisfied",
+        "governance_satisfied"
+      ],
+      "title": "ConstraintCheck",
+      "type": "object"
+    },
+    "ExplorationInfo": {
+      "description": "Records whether the decision was exploratory and its selection propensity.",
+      "properties": {
+        "is_exploration": {
+          "default": false,
+          "title": "Is Exploration",
+          "type": "boolean"
+        },
+        "selection_probability": {
+          "default": 1.0,
+          "title": "Selection Probability",
+          "type": "number"
+        }
+      },
+      "title": "ExplorationInfo",
+      "type": "object"
+    },
+    "PolicyRef": {
+      "description": "Identifies the policy that produced the decision, for audit and rollback.",
+      "properties": {
+        "policy_id": {
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "policy_version": {
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "router_model_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Router Model Version"
+        }
+      },
+      "required": [
+        "policy_id",
+        "policy_version"
+      ],
+      "title": "PolicyRef",
+      "type": "object"
+    },
+    "Predictions": {
+      "description": "Predicted outcome metrics for the selected route.",
+      "properties": {
+        "success_probability": {
+          "title": "Success Probability",
+          "type": "number"
+        },
+        "expected_cost_usd": {
+          "title": "Expected Cost Usd",
+          "type": "number"
+        },
+        "expected_latency_ms": {
+          "title": "Expected Latency Ms",
+          "type": "integer"
+        },
+        "escalation_probability": {
+          "default": 0.0,
+          "title": "Escalation Probability",
+          "type": "number"
+        }
+      },
+      "required": [
+        "success_probability",
+        "expected_cost_usd",
+        "expected_latency_ms"
+      ],
+      "title": "Predictions",
+      "type": "object"
+    },
+    "ReasonCode": {
+      "description": "Structured reason code attached to a route decision (SPEC \u00a717).",
+      "enum": [
+        "CAPABILITIES_SATISFIED",
+        "GOVERNANCE_SATISFIED",
+        "QUALITY_THRESHOLD_SATISFIED",
+        "LATENCY_SLA_SATISFIED",
+        "LOWEST_EXPECTED_COST_AMONG_FEASIBLE",
+        "CASCADE_EXPECTED_TO_MEET_QUALITY_FLOOR",
+        "MANDATORY_RULE_MATCHED",
+        "FAIL_SAFE_ROUTE"
+      ],
+      "title": "ReasonCode",
+      "type": "string"
+    },
+    "SelectedRoute": {
+      "description": "The route the router chose, including any fallback sequence.",
+      "properties": {
+        "route_id": {
+          "title": "Route Id",
+          "type": "string"
+        },
+        "initial_model_id": {
+          "title": "Initial Model Id",
+          "type": "string"
+        },
+        "deployment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deployment Id"
+        },
+        "fallback_route_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fallback Route Ids",
+          "type": "array"
+        },
+        "acceptance_policy_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acceptance Policy Id"
+        }
+      },
+      "required": [
+        "route_id",
+        "initial_model_id"
+      ],
+      "title": "SelectedRoute",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "An auditable record of a routing decision (SPEC \u00a717).",
+  "properties": {
+    "decision_id": {
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "selected_route": {
+      "$ref": "#/$defs/SelectedRoute"
+    },
+    "predictions": {
+      "$ref": "#/$defs/Predictions"
+    },
+    "constraints": {
+      "$ref": "#/$defs/ConstraintCheck"
+    },
+    "reason_codes": {
+      "items": {
+        "$ref": "#/$defs/ReasonCode"
+      },
+      "title": "Reason Codes",
+      "type": "array"
+    },
+    "policy": {
+      "$ref": "#/$defs/PolicyRef"
+    },
+    "exploration": {
+      "$ref": "#/$defs/ExplorationInfo"
+    }
+  },
+  "required": [
+    "decision_id",
+    "request_id",
+    "selected_route",
+    "predictions",
+    "constraints",
+    "policy"
+  ],
+  "title": "RouteDecision",
+  "type": "object"
+}

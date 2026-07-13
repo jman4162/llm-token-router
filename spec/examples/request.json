@@ -1,0 +1,45 @@
+{
+  "request_id": "req_01J8ZK3EXAMPLE",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Review this pull request and identify correctness issues."
+    }
+  ],
+  "task": {
+    "family": "software_engineering",
+    "operation": "code_review",
+    "risk_class": "medium",
+    "workflow_name": "pr_review",
+    "node_name": "initial_review"
+  },
+  "requirements": {
+    "minimum_success_probability": 0.94,
+    "maximum_cost_usd": 0.3,
+    "maximum_latency_ms": 45000,
+    "required_capabilities": ["tool_calling", "structured_output"],
+    "required_modalities": ["text"],
+    "minimum_context_tokens": 64000,
+    "data_classification": "internal",
+    "allowed_regions": ["us-west"],
+    "allowed_providers": [],
+    "denied_providers": []
+  },
+  "routing": {
+    "strategy": "auto",
+    "allow_cascade": true,
+    "allow_parallel": false,
+    "allow_exploration": false,
+    "objective_profile": "balanced",
+    "policy_version": "production"
+  },
+  "budget_state": {
+    "workflow_cost_spent_usd": 0.08,
+    "workflow_cost_remaining_usd": 0.92,
+    "frontier_calls_remaining": 2,
+    "retries_remaining": 1
+  },
+  "tools": [],
+  "response_schema": {},
+  "metadata": {}
+}

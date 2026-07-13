@@ -1,0 +1,199 @@
+{
+  "$defs": {
+    "Economics": {
+      "description": "Realized token usage and cost for a call.",
+      "properties": {
+        "input_tokens": {
+          "default": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "reasoning_tokens": {
+          "default": 0,
+          "title": "Reasoning Tokens",
+          "type": "integer"
+        },
+        "cost_usd": {
+          "default": 0.0,
+          "title": "Cost Usd",
+          "type": "number"
+        }
+      },
+      "title": "Economics",
+      "type": "object"
+    },
+    "Execution": {
+      "description": "Realized execution counters for a call.",
+      "properties": {
+        "retry_count": {
+          "default": 0,
+          "title": "Retry Count",
+          "type": "integer"
+        },
+        "tool_call_count": {
+          "default": 0,
+          "title": "Tool Call Count",
+          "type": "integer"
+        },
+        "escalated": {
+          "default": false,
+          "title": "Escalated",
+          "type": "boolean"
+        }
+      },
+      "title": "Execution",
+      "type": "object"
+    },
+    "Latency": {
+      "description": "Realized latency for a call.",
+      "properties": {
+        "time_to_first_token_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time To First Token Ms"
+        },
+        "total_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Ms"
+        }
+      },
+      "title": "Latency",
+      "type": "object"
+    },
+    "PolicyOutcome": {
+      "description": "Policy metadata needed for counterfactual evaluation (SPEC \u00a719, \u00a724).",
+      "properties": {
+        "policy_version": {
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "selection_probability": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selection Probability"
+        },
+        "exploration": {
+          "default": false,
+          "title": "Exploration",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "policy_version"
+      ],
+      "title": "PolicyOutcome",
+      "type": "object"
+    },
+    "QualityLabel": {
+      "description": "Outcome label for a completed call (SPEC \u00a719, \u00a720).",
+      "properties": {
+        "task_success": {
+          "title": "Task Success",
+          "type": "boolean"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        },
+        "grader_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Grader Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "task_success"
+      ],
+      "title": "QualityLabel",
+      "type": "object"
+    }
+  },
+  "description": "One labeled routing outcome for offline training and evaluation (SPEC \u00a719).",
+  "properties": {
+    "request_features": {
+      "additionalProperties": true,
+      "title": "Request Features",
+      "type": "object"
+    },
+    "model_id": {
+      "title": "Model Id",
+      "type": "string"
+    },
+    "route_id": {
+      "title": "Route Id",
+      "type": "string"
+    },
+    "output_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output Reference"
+    },
+    "quality": {
+      "$ref": "#/$defs/QualityLabel"
+    },
+    "economics": {
+      "$ref": "#/$defs/Economics"
+    },
+    "latency": {
+      "$ref": "#/$defs/Latency"
+    },
+    "execution": {
+      "$ref": "#/$defs/Execution"
+    },
+    "policy": {
+      "$ref": "#/$defs/PolicyOutcome"
+    }
+  },
+  "required": [
+    "model_id",
+    "route_id",
+    "quality",
+    "policy"
+  ],
+  "title": "TrainingRecord",
+  "type": "object"
+}
