@@ -22,6 +22,10 @@ All notable changes to this project are documented here. The format follows
   validator-driven acceptance/escalation, outcome recording) (SPEC §15, §16).
 - FastAPI `/v1/route` (full decision, with 409/422 error mapping) and `/v1/feedback` (SPEC §29).
 - AI-slop check tooling (`scripts/slopcheck.sh`, advisory Prose CI job, `[tool.slopscore]`).
+- Offline evaluation harness (`llm_token_router.evaluation`, `tokenrouter evaluate`): SPEC §22
+  baselines + oracle over a ground-truth outcome matrix; cost-per-success, regret, and Pareto
+  reporting; a cold/warm replay mode; a synthetic fixture generator and `docs/evaluation.md`
+  (SPEC §22-24).
 - Phased implementation roadmap (`docs/roadmap.md`).
 
 ### Not yet implemented

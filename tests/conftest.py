@@ -38,3 +38,18 @@ def examples_dir() -> Path:
 @pytest.fixture
 def models_config() -> Path:
     return CONFIGS / "models.example.yaml"
+
+
+@pytest.fixture
+def priors_config() -> Path:
+    return CONFIGS / "priors.example.yaml"
+
+
+@pytest.fixture
+def rules_config() -> Path:
+    return CONFIGS / "policies.example.yaml"
+
+
+@pytest.fixture
+def eval_fixture() -> Path:
+    return REPO_ROOT / "benchmarks" / "eval_fixture.jsonl"
