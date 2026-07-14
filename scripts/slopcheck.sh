@@ -24,6 +24,7 @@ FILES=(
   CODE_OF_CONDUCT.md
   docs/index.md
   docs/architecture.md
+  docs/evaluation.md
   docs/roadmap.md
 )
 

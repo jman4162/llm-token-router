@@ -38,18 +38,25 @@ cheapest-feasible selection, and a validator-driven one-step cascade. Every exec
 outcome via `/v1/feedback` or `Router.execute`, so the estimate sharpens over time. Any learned
 router in v0.2 must beat this baseline on held-out traffic.
 
-## v0.2 — learned selection and evaluation
+## v0.2a — offline evaluation harness (done)
+
+- **Done:** offline harness comparing the router against the §22 baselines (always-cheapest,
+  always-strongest, random, prompt-length threshold, task rules) and the oracle upper bound, on a
+  synthetic ground-truth outcome matrix. Reports cost per successful task, regret vs oracle, and a
+  Pareto view; `--replay` shows the feedback loop lowering cost (§22, §23). `tokenrouter evaluate`
+  CLI + `docs/evaluation.md`.
+- Still pending here: the kNN baseline (needs embeddings) lands with the learned predictor.
+
+## v0.2b — learned selection and calibration
 
 - Gradient-boosted / scikit-learn per-model success predictor behind the existing interface (`ml`
-  extra). Target: `P(task success | request, model)`, per model, not a single difficulty score.
-- kNN similarity router (§14.2) over request embeddings + an outcome store.
+  extra), measured against the harness above. Target: `P(task success | request, model)`, per model,
+  not a single difficulty score.
+- kNN similarity router (§14.2) over request embeddings + the outcome store.
 - Calibration: isotonic / Platt / temperature scaling, with ECE, Brier, and reliability reporting by
   task family, model, and risk class (§21). Calibration is the bottleneck for cascades — a deferral
   threshold tuned on one workload does not transfer.
-- Outcome store: JSONL first, then optional Postgres (`postgres` extra) (§19).
-- Offline-replay evaluation harness against the §22 baselines (always-cheapest, always-strongest,
-  random, task rules, length threshold, kNN) and the oracle upper bound. Report Pareto frontiers,
-  not a single score (§22, §23).
+- Optional Postgres outcome store (`postgres` extra) (§19).
 
 ## v0.3+ — workflow-aware routing
 

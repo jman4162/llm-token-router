@@ -96,6 +96,22 @@ print(decision.selected_route.route_id, result.accepted, result.escalated)
 See [`examples/`](examples) for runnable scripts (capability filtering, cost-per-success, the
 end-to-end cascade with the feedback loop).
 
+## Evaluation
+
+Compare the router against the SPEC §22 baselines and the oracle upper bound on cost per successful
+task (see [`docs/evaluation.md`](docs/evaluation.md)):
+
+```bash
+uv run python scripts/gen_eval_fixture.py
+tokenrouter evaluate benchmarks/eval_fixture.jsonl \
+    --models configs/models.example.yaml --priors configs/priors.example.yaml --replay
+```
+
+On the (synthetic) fixture the router is the only deployable policy that matches the oracle's success
+rate, at roughly a quarter of always-strongest's cost, and the warm replay pass is cheaper than the
+cold one as the feedback loop learns. The fixture's labels are synthetic — it demonstrates the
+machinery, not real-model quality.
+
 Run the service (requires the `service` extra):
 
 ```bash

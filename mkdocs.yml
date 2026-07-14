@@ -21,6 +21,7 @@ theme:
 nav:
   - Home: index.md
   - Architecture: architecture.md
+  - Evaluation: evaluation.md
   - Roadmap: roadmap.md
 
 markdown_extensions:
