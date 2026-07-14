@@ -231,7 +231,7 @@ synthesizer: frontier_general
 ### 6.6 Mid-generation routing
 Routing among independent models during a single generation is outside the core specification.
 Implementations MAY support mid-generation cancellation and restart, but MUST record this as a new
-model invocation rather than a seamless token-level transfer.
+model invocation rather than a token-level transfer.
 
 ---
 

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in `llm-token-router`. This project is early — issues, design discussion,
+Thanks for your interest in `llm-token-router`. This project is early; issues, design discussion,
 and PRs are all welcome.
 
 ## Development setup
@@ -32,7 +32,7 @@ against the version ranges in `pyproject.toml`.
 
 - **No paid API calls in tests.** CI blocks the network. Use `FakeAdapter` (a deterministic,
   programmable model adapter) for anything that would otherwise call a provider. Capability
-  filtering and cost estimation are pure and offline by design — test them directly.
+  filtering and cost estimation are pure and offline by design, so test them directly.
 - **Core stays dependency-light.** Anything that needs FastAPI, scikit-learn, OpenTelemetry, a
   database, or a provider SDK goes behind an optional extra and a guarded import. `from
   llm_token_router import Router` must work with zero extras installed; a CI job enforces this.
@@ -44,7 +44,7 @@ against the version ranges in `pyproject.toml`.
 
 Documentation, docstrings, and commit messages should be concrete and falsifiable. Avoid puffery
 and filler; state what the code does and what a result is, not why it matters. Normative text in
-`SPEC.md` follows RFC 2119 (MUST / SHOULD / MAY) — match that register when editing the spec.
+`SPEC.md` follows RFC 2119 (MUST / SHOULD / MAY); match that register when editing the spec.
 
 ## Commits and PRs
 

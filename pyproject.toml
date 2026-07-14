@@ -99,3 +99,8 @@ addopts = "-ra"
 [tool.coverage.run]
 source = ["llm_token_router"]
 branch = true
+
+[tool.slopscore]
+# AI-slop linting for prose (see scripts/slopcheck.sh, .github/workflows/prose.yml).
+profile = "technical"
+strictness = "sensitive"

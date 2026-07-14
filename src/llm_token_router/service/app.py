@@ -6,12 +6,16 @@ Uses an app factory (``create_app``) rather than a module-level ``app`` so tests
 
 from __future__ import annotations
 
+from llm_token_router.contracts.decision import RouteDecision
 from llm_token_router.contracts.request import CanonicalRequest
+from llm_token_router.contracts.training import TrainingRecord
+from llm_token_router.errors import NoEligibleRouteError, QualityFloorUnmetError
+from llm_token_router.outcomes import OutcomeStore
 from llm_token_router.registry import Registry, load_registry
 from llm_token_router.router import Router
 
 try:
-    from fastapi import FastAPI
+    from fastapi import FastAPI, HTTPException
     from pydantic import BaseModel
 except ModuleNotFoundError as exc:  # pragma: no cover - exercised only without the extra
     raise ModuleNotFoundError(
@@ -19,32 +23,27 @@ except ModuleNotFoundError as exc:  # pragma: no cover - exercised only without 
     ) from exc
 
 
-class RoutePreview(BaseModel):
-    """Partial route response for v0.1: eligible set, exclusions, and any rule target.
+class FeedbackAck(BaseModel):
+    """Acknowledgement that an outcome was recorded."""
 
-    Full :class:`~llm_token_router.contracts.decision.RouteDecision` output arrives with the
-    prediction + selection step (docs/roadmap.md).
-    """
-
-    eligible: list[str]
-    excluded: dict[str, list[str]]
-    rule_target: str | None
-    note: str
+    recorded: bool = True
 
 
 def create_app(
     router: Router | None = None,
     *,
     registry_path: str | None = None,
+    outcome_store: OutcomeStore | None = None,
 ) -> FastAPI:
     """Build the FastAPI app around a :class:`Router`.
 
     Provide ``router`` directly (e.g. in tests) or ``registry_path`` to load one from YAML. With
-    neither, the app starts with an empty registry.
+    neither, the app starts with an empty registry. ``/v1/feedback`` records to the router's
+    outcome store, so feedback influences later ``/v1/route`` success estimates.
     """
     if router is None:
         registry = load_registry(registry_path) if registry_path else Registry([])
-        router = Router(registry)
+        router = Router(registry, outcome_store=outcome_store)
 
     active_router = router
     app = FastAPI(title="llm-token-router", version="0.1.0")
@@ -57,14 +56,18 @@ def create_app(
     def list_models() -> dict[str, list[str]]:
         return {"models": [m.id for m in active_router.registry.all()]}
 
-    @app.post("/v1/route", response_model=RoutePreview)
-    def route(request: CanonicalRequest) -> RoutePreview:
-        result = active_router.eligible_routes(request)
-        return RoutePreview(
-            eligible=result.eligible_ids,
-            excluded={mid: [r.value for r in reasons] for mid, reasons in result.excluded.items()},
-            rule_target=active_router.rule_target(request),
-            note="v0.1: capability filtering only; full decision selection is on the roadmap.",
-        )
+    @app.post("/v1/route", response_model=RouteDecision)
+    def route(request: CanonicalRequest) -> RouteDecision:
+        try:
+            return active_router.route(request)
+        except NoEligibleRouteError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        except QualityFloorUnmetError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @app.post("/v1/feedback", response_model=FeedbackAck)
+    def feedback(record: TrainingRecord) -> FeedbackAck:
+        active_router.outcome_store.record(record)
+        return FeedbackAck()
 
     return app

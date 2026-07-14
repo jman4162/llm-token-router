@@ -1,0 +1,25 @@
+name: Prose
+
+on:
+  pull_request:
+    paths:
+      - "**/*.md"
+
+jobs:
+  slopcheck:
+    runs-on: ubuntu-latest
+    # Advisory: AI-slop findings are for review, not a hard merge gate.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install slopscore-lint
+        run: pip install slopscore-lint
+      - name: Scan prose
+        run: |
+          slopscore-lint scan \
+            README.md SPEC.md CONTRIBUTING.md CHANGELOG.md SECURITY.md CODE_OF_CONDUCT.md \
+            docs/index.md docs/architecture.md docs/roadmap.md \
+            --profile technical --strictness sensitive --fail-on high

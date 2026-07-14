@@ -46,11 +46,15 @@ Module map under `src/llm_token_router/`:
 - `cost/estimator.py` — per-call and expected-route cost incl. retries/escalation (§11). **Implemented.**
 - `optimizer/select.py` — cheapest-feasible selection under the quality floor + SLAs (§7). **Implemented.**
 - `policies/rules.py` — deterministic rule router (§14.1, the baseline). **Implemented.**
-- `policies/{predictors,knn,cascade}.py` — learned success prediction, kNN, cascade orchestration.
-  **Stubbed** (`NotImplementedError`) — see roadmap v0.2+.
+- `policies/predictors.py` — Beta-posterior historical success predictor with a
+  `calibration_established` flag; priors in `configs/priors.example.yaml` (§14.4, §21). **Implemented.**
+- `policies/cascade.py` — `accept_or_escalate`, validator-driven (§15, §16). **Implemented.**
+- `policies/knn.py` — kNN similarity router. **Stubbed** (`NotImplementedError`) — roadmap v0.2.
+- `outcomes/` — `OutcomeStore` (JSONL + in-memory), per-(model, family) aggregation; the feedback loop.
 - `adapters/` — `ModelAdapter` Protocol + deterministic `FakeAdapter` (the test/CI workhorse; no network).
-- `router.py` — the `Router` facade. `eligible_routes()` and `rule_target()` work now;
-  `route()` runs the filter then raises `NotImplementedError` for the selection step (roadmap v0.1.x).
+- `router.py` — the `Router` facade. `route()` returns a full `RouteDecision`; `execute()` runs the
+  one-step cascade and records outcomes. `Router.from_configs(...)` loads models/rules/priors.
+- `execution.py` — `Router.execute` implementation and `ExecutionResult`.
 - `service/app.py` — FastAPI app factory, **import-guarded** behind the `service` extra.
 
 ## Invariants to preserve
